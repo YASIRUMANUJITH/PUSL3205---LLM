@@ -1,7 +1,7 @@
 
 # PUSL 3205: Large Language Models and Generative AI 
 
-**Student Name:** YASIRU MANUJITH  
+**Student Name:** YASIRU MANUJITH - PAY MANUJITH
 **GitHub Profile:** [YASIRU MANUJITH](https://github.com/YASIRUMANUJITH)  
 **Module:** PUSL 3205 - Large Language Models and Generative AI
 
