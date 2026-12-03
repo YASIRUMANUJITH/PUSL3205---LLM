@@ -32,9 +32,6 @@ LLM/
 ├── Lab 03 Tiny-Transformer/
 │   └── Building a Transformer from scratch using PyTorch
 │
-├── Lab 04 Fine Tune/
-│   └── Fine-tuning Qwen2.5-0.5B-Instruct using LoRA and QLoRA
-│
 ├── Lab 05 RAG Pipeline/
 │   └── Developing a multi-query RAG system using ChromaDB and Streamlit
 │
