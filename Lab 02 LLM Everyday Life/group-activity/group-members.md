@@ -2,6 +2,6 @@
 
 > **Note:** Per the module leader's instructions, this lab activity was completed **individually** while preserving the standard portfolio directory structure.
 
-| Student Name              | Role                                           | Selected Challenge | GitHub Handle |
+| Student Name              | Role                                           | GitHub Handle |
 |:--------------------------|:-----------------------------------------------| :-- | :--- |
-| Kumarage Isiwara Didulani | Product Designer, Prompt Engineer & Developer  | [@IsiwaraKumarage8](https://github.com/IsiwaraKumarage8) |
+| Yasiru Manujith| Data Science student  | [@YASIRUMANUJITH : https://github.com/YASIRUMANUJITH/PUSL3205---LLM] |
