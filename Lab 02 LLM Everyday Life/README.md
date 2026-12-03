@@ -1,4 +1,4 @@
-# Lab 02: AI in Everyday Challenges — ChronosAI
+# Lab 02: AI in Everyday Challenges - ChronosAI
 
 ## This directory contains the product design and Python prototype for Lab 02 – LLM Everyday Life in PUSL3205 – Large Language Models and Generative AI.
 
