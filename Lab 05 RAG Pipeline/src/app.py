@@ -11,9 +11,9 @@ from langchain_core.output_parsers import StrOutputParser
 DB_DIR = "./chroma_db"
 COLLECTION_NAME = "university_docs"
 
-st.set_page_config(page_title="University AI Assistant", page_icon="🎓", layout="wide")
-st.title("🎓 University AI Assistant (Query Expansion RAG)")
-st.caption("Enhanced with multi-query retrieval")
+st.set_page_config(page_title="University AI Assistant", page_icon="", layout="wide")
+st.title(" University AI Assistant ")
+st.caption("Enhanced with multi query retrieval")
 
 
 @st.cache_resource
@@ -32,7 +32,7 @@ embeddings, llm, vector_store = load_rag_components()
 
 # Document Upload Sidebar
 with st.sidebar:
-    st.header("📄 Upload Documents")
+    st.header("Upload Documents")
     uploaded_files = st.file_uploader(
         "Upload university PDFs to add to knowledge base",
         type=["pdf"],
@@ -56,7 +56,6 @@ with st.sidebar:
             vector_store.add_documents(chunks)
             st.success(f"Added {len(chunks)} chunks to vector store!")
 
-# Chat state setup
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -73,7 +72,7 @@ if prompt_input:
 
     with st.chat_message("assistant"):
         with st.spinner("Expanding query and searching documents..."):
-            # 1. Query Expansion Chain
+         
             expansion_prompt = ChatPromptTemplate.from_template(
                 """Generate 3 alternate ways to ask the following question to retrieve relevant information from a university document database:
 Question: {question}"""
@@ -84,7 +83,7 @@ Question: {question}"""
             queries = [q.strip() for q in expanded_raw.strip().split("\n") if q.strip()]
             queries.append(prompt_input)
 
-            # 2. Multi-Query Retrieval & Deduplication
+            # 2. Multi Query Retrieval & Deduplication
             retriever = vector_store.as_retriever(search_kwargs={"k": 2})
             retrieved_docs_dict = {}
             for q in queries:
