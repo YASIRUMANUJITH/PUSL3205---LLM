@@ -30,7 +30,10 @@ LLM/
 │   └── Practical LLM applications, prompt engineering, and AI-based solutions
 │
 ├── Lab 03 Tiny-Transformer/
-│   └── Building a Transformer from scratch using PyTorch
+│   └── Building a Transformer from scratch using PyTorch Lab 05 RAG Pipeline/
+│   └── Developing a multi-query RAG system using ChromaDB and Streamlit
+├── Lab 04 Fine Tune/
+│   └──  LoRA / QLoRA fine-tuning 
 │
 ├── Lab 05 RAG Pipeline/
 │   └── Developing a multi-query RAG system using ChromaDB and Streamlit
