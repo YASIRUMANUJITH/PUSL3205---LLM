@@ -1,9 +1,6 @@
-# Lab 05: University Knowledge Assistant — Query Expansion RAG Pipeline
+# Lab 05: University Knowledge Assistant - Query Expansion RAG Pipeline
 
-**Module:** PUSL 3205 — Large Language Models and Generative AI  
-**Lab Session:** Lab 05 — Retrieval-Augmented Generation (RAG) with LangChain, ChromaDB & Ollama  
-**Author:** Kumarage Isiwara Didulani (`IsiwaraKumarage8`)
-
+**Module:** PUSL 3205 - Large Language Models and Generative AI  
 ---
 
 ## 1. Overview
@@ -23,11 +20,7 @@ Lab-05-RAG-Pipeline/
 │   ├── ingest.py                           # Loads PDFs via PyMuPDF, chunks text, and indexes embeddings in ChromaDB
 │   ├── rag_pipeline.py                     # CLI terminal Q&A assistant with multi-query expansion
 │   └── app.py                              # Streamlit web UI with sidebar PDF upload & multi-query RAG chat
-└── screenshots/
-    ├── 01_ollama_and_ingestion.png         # Local Ollama models & ChromaDB chunk ingestion log
-    ├── 02_cli_rag_pipeline.png             # CLI RAG evaluation with query expansion & abstention grounding
-    └── 03_streamlit_rag_ui.png             # Streamlit University AI Assistant web interface
-
+     
 3. System Architecture & Pipeline Workflow
 
 [University PDFs] ──► PyMuPDFLoader ──► RecursiveCharacterTextSplitter (1000 chars / 200 overlap)
@@ -41,12 +34,16 @@ Lab-05-RAG-Pipeline/
                                                       │ (Top-k Deduplicated Retrieval)
 [User Question] ──► llama3.2:3b (Query Expansion: 3+ query variations) ──► Grounded Prompt ──► Final Answer
 
+
 ### Technical Specifications
 
-* **Generator LLM:** `llama3.2:3b` (via Ollama) — `temperature = 0.2` for deterministic, context-grounded answers
-* **Embedding Model:** `qwen3-embedding:0.6b` (via Ollama) — Dense semantic embeddings (`639 MB` local model)
-* **Vector Database:** `ChromaDB` (`langchain-chroma`) — Persistent local store (`./chroma_db`, collection: `university_docs`)
-* **Document Loader:** `PyMuPDFLoader` (`pymupdf`) — Extracts text page-by-page from multi-page university handbooks
-* **Text Splitter:** `RecursiveCharacterTextSplitter` — `chunk_size = 1000`, `chunk_overlap = 200` to preserve section boundaries
-* **Retrieval Strategy:** Multi-Query Expansion + Deduplication — Generates alternate query phrasings, retrieves top-k chunks per variation, and deduplicates exact matches
-* **User Interfaces:** CLI (`rag_pipeline.py`) & Web UI (`app.py`) — Terminal Q&A loop + Streamlit app with sidebar multi-PDF upload (`st.file_uploader`)
+| Component | Technology / Configuration | Description |
+|---|---|---|
+| **Generator LLM** | `llama3.2:3b` (Ollama) | Temperature: `0.2` for deterministic, context-grounded answers |
+| **Embedding Model** | `qwen3-embedding:0.6b` (Ollama) | Dense semantic embeddings (`639 MB` local model) |
+| **Vector Database** | `ChromaDB` (`langchain-chroma`) | Persistent local store (`./chroma_db`), collection: `university_docs` |
+| **Document Loader** | `PyMuPDFLoader` (`pymupdf`) | Extracts text page-by-page from multi-page university handbooks |
+| **Text Splitter** | `RecursiveCharacterTextSplitter` | Chunk size: `1000`, overlap: `200` to preserve section boundaries |
+| **Retrieval Strategy** | Multi-Query Expansion + Deduplication | Generates alternate query phrasings, retrieves top-k chunks per variation, and removes duplicate matches |
+| **User Interfaces** | CLI (`rag_pipeline.py`) & Web UI (`app.py`) | Terminal Q&A loop and Streamlit app with sidebar multi-PDF upload (`st.file_uploader`) |
+)
