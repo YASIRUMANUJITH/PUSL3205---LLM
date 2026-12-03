@@ -1,8 +1,6 @@
 # Lab 06: Tool-Using AI Agents — Windows Automation, SQLite Memory & RAG Integration
 
 **Module:** PUSL 3205 — Large Language Models and Generative AI  
-**Lab Session:** Lab 06 — Autonomous Tool-Calling Agents with LangChain, Ollama, SQLite & ChromaDB  
-**Author:** Kumarage Isiwara Didulani (`IsiwaraKumarage8`)
 
 ---
 
@@ -22,6 +20,3 @@ Lab-06-AI-Agents/
 ├── src/
 │   ├── agent.py                        # Multi-tool Windows automation & sequential tool chaining agent
 │   └── mem_rag_agent.py                # Dual-memory (working + SQLite) & ChromaDB RAG-powered student agent
-└── screenshots/
-    ├── 01_multi_tool_agent.png         # Tool selection & Windows Calculator / Notepad / System Info execution
-    └── 02_memory_rag_agent.png         # SQLite long-term memory persistence & ChromaDB handbook retrieval
