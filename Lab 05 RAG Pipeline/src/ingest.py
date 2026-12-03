@@ -4,7 +4,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 
-# 1. Define paths and collection name
+#  Define paths 
 DOCS_DIR = "./docs"
 DB_DIR = "./chroma_db"
 COLLECTION_NAME = "university_docs"
@@ -21,7 +21,7 @@ def main():
 
     print(f"Loaded {len(documents)} pages from PDFs.")
 
-    # 2. Split documents into manageable chunks
+    # Split documents 
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=1000,
         chunk_overlap=200
@@ -29,10 +29,10 @@ def main():
     chunks = text_splitter.split_documents(documents)
     print(f"Created {len(chunks)} text chunks.")
 
-    # 3. Initialize Ollama Embedding model
+    # Initialize Ollama Embedding model
     embeddings = OllamaEmbeddings(model="qwen3-embedding:0.6b")
 
-    # 4. Save embeddings into ChromaDB vector store
+    # Save embeddings into ChromaDB vector store
     print("Storing chunks in ChromaDB...")
     vector_store = Chroma.from_documents(
         documents=chunks,
